@@ -1,0 +1,6 @@
+{
+  "name": "ZARIX — فروشگاه اینترنتی لوازم جانبی موبایل",
+  "description": "فروشگاه اینترنتی لوازم جانبی موبایل ZARIX؛ شامل پیشنهاد شگفت‌انگیز، دسته‌بندی سریع، فیلتر پیشرفته، سبد خرید و پنل مدیریت محصولات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Public storefront configuration, branding, categories, trust items, and messenger destinations managed exclusively by the store admin.",
+      "type": "object",
+      "properties": {
+        "settings": { "type": "object", "description": "Full StoreSettings map including brand, hero, deals, footer, account, and support channels config" },
+        "categories": { "type": "array", "description": "Bounded list of quick category items (max 30)" },
+        "trustItems": { "type": "array", "description": "Bounded list of trust guarantee items (max 12)" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update" }
+      },
+      "required": ["settings", "categories", "trustItems", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Public mobile accessory product document managed exclusively by the store admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 80 },
+        "price": { "type": "number" },
+        "compareAtPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "isAmazingDeal": { "type": "boolean" },
+        "freeShipping": { "type": "boolean" },
+        "fastDelivery": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 2500 },
+        "image": { "type": "string", "maxLength": 350000 },
+        "svgKind": { "type": "string", "enum": ["glass", "cable", "gift"] },
+        "variants": { "type": "array", "description": "Bounded list of variants (max 20)" },
+        "specs": { "type": "array", "description": "Bounded list of specs (max 30)" },
+        "createdAt": { "type": "number" },
+        "salesCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "brand", "category", "price", "stock", "rating", "reviewCount", "description", "image", "variants", "specs", "createdAt", "salesCount", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount promo code managed exclusively by the store admin.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["percent", "fixed"] },
+        "value": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "description": { "type": "string", "maxLength": 240 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "type", "value", "minOrder", "description", "active", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile containing PII; readable and editable only by the owner or admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "maxLength": 30, "pattern": "^[a-z0-9._\\-]{3,30}$" },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 180 },
+        "birthDate": { "type": "string", "maxLength": 40 },
+        "points": { "type": "number" },
+        "joinedAt": { "type": "string", "maxLength": 64 },
+        "addresses": { "type": "array", "description": "Bounded saved addresses list (max 10)" },
+        "wishlist": { "type": "array", "description": "Bounded wishlist product IDs (max 100)" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "phone", "email", "points", "joinedAt", "addresses", "wishlist", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order containing shipping PII; readable by the owning customer or admin, updatable only by admin.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAtIso": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "items": { "type": "array", "description": "Ordered items (max 50)" },
+        "subtotal": { "type": "number" },
+        "discountTotal": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "couponDiscount": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["online", "cod"] },
+        "customer": { "type": "object", "description": "Recipient shipping details" },
+        "status": { "type": "string", "enum": ["در انتظار بررسی", "در حال آماده‌سازی", "ارسال شده", "تحویل شده"] }
+      },
+      "required": ["orderNumber", "customerUid", "createdAtIso", "createdAt", "updatedAt", "items", "subtotal", "discountTotal", "shippingFee", "total", "paymentMethod", "customer", "status"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support ticket containing contact details; visible only to owning customer and admin, replied to only by admin.",
+      "type": "object",
+      "properties": {
+        "ticketCode": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 32 },
+        "department": { "type": "string", "maxLength": 80 },
+        "priority": { "type": "string", "enum": ["normal", "urgent"] },
+        "orderRef": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["open", "pending", "answered", "closed"] },
+        "resolved": { "type": "boolean" },
+        "ownerReply": { "type": "string", "maxLength": 3000 },
+        "repliedAt": { "type": "string", "maxLength": 64 },
+        "createdAtIso": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketCode", "customerUid", "customerName", "customerPhone", "department", "priority", "subject", "body", "status", "resolved", "createdAtIso", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Read-only RBAC admin marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 180 }
+      },
+      "required": ["email"]
+    },
+    "AdminSecurity": {
+      "title": "AdminSecurity",
+      "description": "Admin-only secondary passcode lock configuration storing salted PBKDF2-SHA256 hash (never plaintext).",
+      "type": "object",
+      "properties": {
+        "pinEnabled": { "type": "boolean" },
+        "pinSalt": { "type": "string", "maxLength": 64 },
+        "pinHash": { "type": "string", "maxLength": 128 },
+        "autoLockMinutes": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pinEnabled", "pinSalt", "pinHash", "autoLockMinutes", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/storeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Public storefront configuration (singleton document id: main)"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public mobile accessories catalog"
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Store promo codes"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile, saved addresses, wishlist, and loyalty points"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders (PII isolated to owning user and admin)"
+    },
+    "/tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets (PII isolated to owning user and admin)"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "RBAC admin allowlist markers (server/console managed only)"
+    },
+    "/adminSecurity/{docId}": {
+      "schema": { "$ref": "#/entities/AdminSecurity" },
+      "description": "Private admin secondary lock hash config (singleton document id: config)"
+    }
+  }
+}
